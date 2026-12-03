@@ -1,3 +1,13 @@
+## 6.8.1 - 2026-12-03
+
+### Security
+
+- Termin-IDs sowie Kategorie- und Ort-Filter werden vor jeder Datenbankabfrage als Ganzzahl behandelt, auch wenn sie über die öffentlichen API-Endpunkte oder eigene Module übergeben werden. Update dringend empfohlen.
+
+### Fixed
+
+- `forCalHandler::exchangeEntry()` liefert für eine unbekannte ID ein leeres Array statt eines Fehlers.
+
 ## 6.8.0 - 2026-09-21
 
 ### Added

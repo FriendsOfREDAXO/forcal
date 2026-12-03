@@ -32,7 +32,7 @@ class rex_api_forcal_exchange extends rex_api_function
 
         if (rex_request::get('id', 'int', 0) > 0) {
             $entry = \forCal\Handler\forCalHandler::exchangeEntry(
-                rex_request('id'),
+                rex_request('id', 'int', 0),
                 rex_request('short','boolean', false),
                 rex_request('date_format','string',1),
                 rex_request('time_format','string',1)
