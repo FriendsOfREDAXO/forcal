@@ -465,7 +465,8 @@ class forCalHandler
         }
 
         if (is_array($categoryId) && sizeof($categoryId) > 0) {
-            $category = ' AND en.category IN ("' . implode('", "', $categoryId) . '")';
+            $categoryIds = array_values(array_unique(array_filter(array_map('intval', $categoryId), static fn (int $id): bool => $id > 0)));
+            $category = $categoryIds ? ' AND en.category IN (' . implode(', ', $categoryIds) . ')' : ' AND 0 = 1';
         } else {
             $catId = (int) $categoryId;
             if ($catId > 0) {
@@ -475,7 +476,7 @@ class forCalHandler
 
         // Venue-Filter nur berücksichtigen, wenn Venues aktiviert sind
         if ($venuesEnabled && !is_null($venueId)) {
-            $venue = ' AND en.venue = ' . $venueId . ' ';
+            $venue = ' AND en.venue = ' . (int) $venueId . ' ';
         }
 
         $sql = rex_sql::factory();
@@ -578,7 +579,7 @@ class forCalHandler
 
         $query .= '
           WHERE
-            en.id = ' . $id;
+            en.id = ' . (int) $id;
 
         // Benutzerrechte-Filter hinzufügen
         if (rex::getUser() && !rex::getUser()->isAdmin()) {
@@ -687,6 +688,9 @@ class forCalHandler
     public static function exchangeEntry($id, $short = true, $dateFormat = 1, $timeFormat = 1)
     {
         $entry = self::getEntry($id);
+        if (!$entry) {
+            return [];
+        }
 
         // use the data list
         $decoratedEntries = self::decorateEntry($entry[0], $short, $dateFormat, $timeFormat);
